@@ -1,0 +1,102 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{name:GET /orders}
+    ✓ 'avg<=400' avg=59.85ms
+
+    http_req_duration{name:GET /products}
+    ✗ 'avg<=400' avg=1.47s
+
+    http_req_duration{name:GET /products/:id}
+    ✓ 'avg<=400' avg=677.81µs
+
+    http_req_duration{name:GET /search/products}
+    ✗ 'avg<=400' avg=1.77s
+
+    http_req_duration{name:POST /cart/items}
+    ✓ 'avg<=400' avg=1.1ms
+
+    http_req_duration{name:POST /orders}
+    ✓ 'avg<=400' avg=58ms
+
+    http_req_failed{name:GET /orders}
+    ✗ 'rate<=0.01' rate=53.61%
+
+    http_req_failed{name:GET /products}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    http_req_failed{name:GET /products/:id}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    http_req_failed{name:GET /search/products}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    http_req_failed{name:POST /cart/items}
+    ✓ 'rate<=0.01' rate=0.00%
+
+    http_req_failed{name:POST /orders}
+    ✗ 'rate<=0.01' rate=90.52%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 16840  150.717013/s
+    checks_succeeded...: 77.64% 13076 out of 16840
+    checks_failed......: 22.35% 3764 out of 16840
+
+    ✓ register: status 201
+    ✓ register: retorna e-mail cadastrado
+    ✓ login: status 200
+    ✓ login: retorna token
+    ✓ products: status 200
+    ✓ products: tem itens
+    ✓ search: status 200
+    ✓ search: retorna lista
+    ✓ product: status 200
+    ✓ cart: status 201
+    ✓ cart: contém o produto
+    ✗ order: status 201
+      ↳  9% — ✓ 152 / ✗ 1452
+    ✗ order: status PENDING
+      ↳  9% — ✓ 152 / ✗ 1452
+    ✗ list orders: status 200
+      ↳  46% — ✓ 744 / ✗ 860
+
+    CUSTOM
+    login_duration....................: avg=16.03ms  min=15.13ms med=16.05ms  p(90)=16.71ms p(95)=16.83ms max=17.19ms
+    order_success.....................: 9.47%  152 out of 1604
+    orders_created....................: 152    1.360391/s
+
+    HTTP
+    http_req_duration.................: avg=541.02ms min=0s      med=59.85ms  p(90)=2.01s   p(95)=2.5s    max=2.51s  
+      { expected_response:true }......: avg=685.62ms min=0s      med=57.71ms  p(90)=2.01s   p(95)=2.5s    max=2.51s  
+      { name:GET /orders }............: avg=59.85ms  min=49.32ms med=61.34ms  p(90)=62.79ms p(95)=63.2ms  max=70.79ms
+      { name:GET /products }..........: avg=1.47s    min=51.64ms med=811.09ms p(90)=2.5s    p(95)=2.51s   max=2.51s  
+      { name:GET /products/:id }......: avg=677.81µs min=0s      med=562.3µs  p(90)=1.41ms  p(95)=1.68ms  max=4.45ms 
+      { name:GET /search/products }...: avg=1.77s    min=49.92ms med=2s       p(90)=2.01s   p(95)=2.01s   max=2.01s  
+      { name:POST /cart/items }.......: avg=1.1ms    min=0s      med=828.6µs  p(90)=2.3ms   p(95)=2.59ms  max=8.56ms 
+      { name:POST /orders }...........: avg=58ms     min=49.27ms med=59.14ms  p(90)=61.83ms p(95)=62.6ms  max=68.52ms
+    http_req_failed...................: 23.06% 2312 out of 10024
+      { name:GET /orders }............: 53.61% 860 out of 1604
+      { name:GET /products }..........: 0.00%  0 out of 1604
+      { name:GET /products/:id }......: 0.00%  0 out of 1604
+      { name:GET /search/products }...: 0.00%  0 out of 1604
+      { name:POST /cart/items }.......: 0.00%  0 out of 1604
+      { name:POST /orders }...........: 90.52% 1452 out of 1604
+    http_reqs.........................: 10024  89.714212/s
+
+    EXECUTION
+    dropped_iterations................: 60     0.536996/s
+    iteration_duration................: avg=4.37s    min=1.22s   med=3.94s    p(90)=5.63s   p(95)=5.64s   max=5.65s  
+    iterations........................: 1604   14.355706/s
+    vus...............................: 8      min=0             max=109
+    vus_max...........................: 110    min=50            max=110
+
+    NETWORK
+    data_received.....................: 9.4 MB 84 kB/s
+    data_sent.........................: 2.2 MB 20 kB/s
+
+
+
+time="2026-12-08T16:02:18-04:00" level=error msg="thresholds on metrics 'http_req_duration{name:GET /products}, http_req_duration{name:GET /search/products}, http_req_failed{name:GET /orders}, http_req_failed{name:POST /orders}' have been crossed"

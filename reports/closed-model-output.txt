@@ -1,0 +1,77 @@
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'p(95)<1500' p(95)=69ms
+
+    checks
+    ✓ 'rate>0.95' rate=98.37%
+
+    http_req_duration
+    ✓ 'p(95)<1000' p(95)=63.4ms
+    ✓ 'p(99)<2000' p(99)=65.98ms
+
+      {name:GET /search/products}
+      ✓ 'p(95)<500' p(95)=66.91ms
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=1.52%
+
+    login_duration
+    ✓ 'p(95)<800' p(95)=18.11ms
+
+    order_success
+    ✓ 'rate>0.85' rate=87.95%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 1228   10.843379/s
+    checks_succeeded...: 98.37% 1208 out of 1228
+    checks_failed......: 1.62%  20 out of 1228
+
+    ✓ setup: API disponível
+    ✓ login: status 200
+    ✓ login: retorna token
+    ✓ register: status 201
+    ✓ register: retorna e-mail cadastrado
+    ✓ search: status 200
+    ✓ search: retorna lista
+    ✓ product: status 200
+    ✓ cart: status 201
+    ✓ cart: contém o produto
+    ✗ order: status 201
+      ↳  87% — ✓ 73 / ✗ 10
+    ✗ order: status PENDING
+      ↳  87% — ✓ 73 / ✗ 10
+    ✓ get order: status 200
+    ✓ get order: id confere
+    ✓ create product: status 201
+    ✓ create product: nome confere
+
+    CUSTOM
+    checkout_duration.................: avg=61.45ms min=51ms    med=62ms    max=73ms    p(90)=68ms    p(95)=69ms   
+    login_duration....................: avg=16.58ms min=999.2µs med=16.61ms max=22.22ms p(90)=17.58ms p(95)=18.11ms
+    order_success.....................: 87.95% 73 out of 83
+    orders_created....................: 73     0.644598/s
+
+    HTTP
+    http_req_duration.................: avg=20.64ms min=0s      med=15.65ms max=73.41ms p(90)=60.66ms p(95)=63.4ms 
+      { expected_response:true }......: avg=20.06ms min=0s      med=15.49ms max=73.41ms p(90)=60.53ms p(95)=63.39ms
+      { name:GET /search/products }...: avg=59.36ms min=51.07ms med=59.16ms max=73.41ms p(90)=65.21ms p(95)=66.91ms
+    http_req_failed...................: 1.52%  10 out of 656
+    http_reqs.........................: 656    5.792554/s
+
+    EXECUTION
+    iteration_duration................: avg=5.2s    min=3.53s   med=5.19s   max=6.59s   p(90)=5.94s   p(95)=6.14s  
+    iterations........................: 83     0.732899/s
+    vus...............................: 1      min=0         max=5
+    vus_max...........................: 5      min=5         max=5
+
+    NETWORK
+    data_received.....................: 401 kB 3.5 kB/s
+    data_sent.........................: 172 kB 1.5 kB/s
+
+
+

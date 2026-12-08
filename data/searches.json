@@ -1,0 +1,12 @@
+[
+  { "q": "notebook", "category": "Electronics", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "smartphone", "category": "Computers", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "headphone", "category": "Smartphones", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "keyboard", "category": "Gaming", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "monitor", "category": "Books", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "livro", "category": "Home", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "cadeira", "category": "Sports", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "camera", "category": "Audio", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "tv", "category": "Kitchen", "minPrice": 0, "maxPrice": 6000 },
+  { "q": "shoes", "category": "Fashion", "minPrice": 0, "maxPrice": 6000 }
+]
